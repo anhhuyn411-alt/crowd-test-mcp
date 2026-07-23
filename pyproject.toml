@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crowd-test-mcp"
+version = "0.1.0"
+description = "MCP server for crowd-test: unleash a mob of AI virtual users on your website from Claude Desktop, Claude Code, Cursor, or any MCP client."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Huy Nguyen", email = "anhhuyn411@gmail.com" }]
+keywords = ["mcp", "testing", "qa", "ai-agents", "browser-automation", "ux"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "mcp>=1.2",
+    "crowd-test>=0.5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+crowd-test-mcp = "crowd_test_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/anhhuyn411-alt/crowd-test-mcp"
+Repository = "https://github.com/anhhuyn411-alt/crowd-test-mcp"
+Issues = "https://github.com/anhhuyn411-alt/crowd-test-mcp/issues"
+"crowd-test core" = "https://github.com/anhhuyn411-alt/crowd-test"
+
+[tool.hatch.build.targets.wheel]
+packages = ["crowd_test_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
